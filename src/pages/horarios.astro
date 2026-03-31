@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Navbar } from '../components/Navbar';
+import Footer from '../components/Footer.astro';
+import { Reveal, StaggerContainer, StaggerItem } from '../components/ui/Reveal';
+import { Calendar, Clock } from 'lucide-react';
+
+const cultos = [
+  {
+    dia: "Jueves",
+    tipo: "Culto de Enseñanza",
+    hora: "7:00 PM",
+    desc: "Un tiempo dedicado a profundizar en las Escrituras y crecer en conocimiento bíblico."
+  },
+  {
+    dia: "Sábado",
+    tipo: "Culto de Jóvenes",
+    hora: "6:30 PM",
+    desc: "Reunión dinámica diseñada especialmente para jóvenes y adolescentes buscando identidad en Cristo."
+  },
+  {
+    dia: "Domingo",
+    tipo: "Culto Familiar y Adoración",
+    hora: "9:00 AM & 11:30 AM",
+    desc: "Nuestro servicio principal donde toda la familia se reúne a adorar a Dios con alegría."
+  }
+];
+---
+
+<Layout title="Horarios de Culto | Asamblea de Dios Central">
+  <Navbar client:load />
+
+  <main class="flex-grow pt-32 pb-24 bg-brand-navy relative overflow-hidden">
+    <!-- bg decoration -->
+    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-white/5 -skew-y-3 transform origin-bottom-right z-0"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-28">
+        <Reveal client:visible>
+          <span class="text-brand-gold tracking-[0.4em] uppercase text-xs font-bold mb-6 block">Reuniones</span>
+          <h1 class="text-[10vw] md:text-7xl font-black text-white mb-6 uppercase tracking-tighter leading-[0.9]">Horarios</h1>
+          <p class="text-xl text-white/50 leading-relaxed text-balance font-light">
+            La iglesia no es un edificio, es la familia de Dios reunida. Te esperamos con los brazos abiertos en nuestros horarios establecidos.
+          </p>
+        </Reveal>
+      </div>
+
+      <StaggerContainer client:visible className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        {cultos.map((culto) => (
+          <StaggerItem client:visible className="glass-dark rounded-[2.5rem] p-10 hover:shadow-2xl transition-all duration-700 hover:-translate-y-2 border border-white/10 group relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand-gold/5 rounded-bl-full transition-transform duration-500 group-hover:scale-150"></div>
+            
+            <h2 class="text-5xl font-black text-white mb-2 relative z-10">{culto.dia}</h2>
+            <h3 class="text-brand-gold font-bold uppercase tracking-[0.2em] text-xs mb-10 relative z-10">{culto.tipo}</h3>
+            
+            <div class="flex items-center gap-4 mb-8 text-white relative z-10">
+              <div class="w-14 h-14 rounded-full bg-brand-navy-light/50 flex items-center justify-center border border-brand-gold/20">
+                <Clock className="w-5 h-5 text-brand-gold" />
+              </div>
+              <p class="text-3xl font-light tabular-nums">{culto.hora}</p>
+            </div>
+            
+            <p class="text-white/50 leading-relaxed relative z-10 font-light">{culto.desc}</p>
+          </StaggerItem>
+        ))}
+      </StaggerContainer>
+
+      <Reveal client:visible delay={0.4}>
+        <div class="mt-28 w-full glass-gold text-white rounded-[3rem] p-10 sm:p-14 text-center shadow-2xl relative overflow-hidden">
+          <div class="absolute inset-0 bg-brand-gold/5 blur-[50px]"></div>
+          <Calendar className="w-10 h-10 mx-auto text-brand-gold mb-8 relative z-10" />
+          <h3 class="text-3xl font-bold mb-6 tracking-tight relative z-10">Actividades Especiales</h3>
+          <p class="text-white/70 text-lg font-light leading-relaxed relative z-10 max-w-3xl mx-auto">
+            Nuestros horarios regulares pueden variar en días festivos y durante seminarios. 
+            Mantente atento a nuestros anuncios dominicales para actualizaciones importantes.
+          </p>
+        </div>
+      </Reveal>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

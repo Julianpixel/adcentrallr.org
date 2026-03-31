@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Navbar } from '../components/Navbar';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Gestión Multimedia | Asamblea de Dios Central">
+  <Navbar client:load />
+
+  <main class="flex-grow pt-40 pb-24 bg-brand-navy-dark relative min-h-screen text-white overflow-hidden text-center">
+    <div class="fixed inset-0 mesh-bg-navy opacity-20 pointer-events-none z-0"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="mb-12">
+          <span class="text-brand-gold text-xs font-black uppercase tracking-[0.3em] mb-4 block">Repositorio Digital</span>
+          <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none">Multimedia<span class="text-brand-gold">.</span></h1>
+          <p class="mt-6 text-white/60 text-lg max-w-2xl mx-auto font-medium">Gestiona y organiza los recursos visuales del ministerio en un solo lugar centralizado.</p>
+      </div>
+
+      <div class="apple-glass-dark p-20 rounded-[4rem] border-2 border-dashed border-white/10 group hover:border-brand-gold/40 transition-colors cursor-pointer">
+          <div class="w-24 h-24 rounded-full bg-white/5 flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform">
+            <svg class="w-12 h-12 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+          </div>
+          <h2 class="text-2xl font-black mb-4">Sube tus archivos aquí</h2>
+          <p class="text-white/40 font-light">Arrastra y suelta tus videos MP4 para los ministerios o imágenes JPG/PNG para la galería global.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
+          {[1,2,3,4].map(i => (
+              <div class="aspect-square apple-glass-dark rounded-3xl opacity-20 flex items-center justify-center">
+                  <span class="text-xs uppercase font-bold tracking-widest">Recurso #{i}</span>
+              </div>
+          ))}
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

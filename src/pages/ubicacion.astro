@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Navbar } from '../components/Navbar';
+import Footer from '../components/Footer.astro';
+import { Reveal, StaggerContainer, StaggerItem } from '../components/ui/Reveal';
+import { MapPin, Navigation, Car, Bus } from 'lucide-react';
+---
+
+<Layout title="Ubicación | Asamblea de Dios Central">
+  <Navbar client:load />
+
+  <main class="flex-grow pt-32 pb-24 bg-brand-navy relative min-h-screen content-center overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        
+        {/* Info Column */}
+        <div>
+          <Reveal client:visible>
+            <span class="text-brand-gold tracking-[0.4em] uppercase text-xs font-bold mb-6 block">Encuéntranos</span>
+            <h1 class="text-[10vw] md:text-7xl font-black text-white mb-6 uppercase tracking-tighter leading-[0.9]">Cómo Llegar</h1>
+            <p class="text-xl text-white/50 leading-relaxed mb-12 font-light">
+              Nuestra iglesia está ubicada en un lugar de fácil acceso en el corazón de La Romana. Te facilitamos diferentes rutas para que nos visites.
+            </p>
+          </Reveal>
+
+          <StaggerContainer client:visible className="space-y-6">
+            <StaggerItem client:visible className="flex gap-6 p-8 glass-dark rounded-[2rem] border border-white/5 hover:border-brand-gold/40 transition-all duration-500 shadow-xl group">
+                <div class="w-14 h-14 bg-brand-navy-light/50 rounded-full flex items-center justify-center shrink-0 border border-brand-gold/20 group-hover:scale-110 transition-transform">
+                    <MapPin className="w-6 h-6 text-brand-gold" />
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2 text-xl">Dirección Principal</h4>
+                    <p class="text-white/50 font-light leading-relaxed">Av. Principal #123, Sector Centro<br/>La Romana, República Dominicana</p>
+                </div>
+            </StaggerItem>
+
+            <StaggerItem client:visible className="flex gap-6 p-8 glass-dark rounded-[2rem] border border-white/5 hover:border-brand-gold/40 transition-all duration-500 shadow-xl group">
+                <div class="w-14 h-14 bg-brand-navy-light/50 rounded-full flex items-center justify-center shrink-0 border border-brand-gold/20 group-hover:scale-110 transition-transform">
+                    <Car className="w-6 h-6 text-brand-gold" />
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2 text-xl">Estacionamiento</h4>
+                    <p class="text-white/50 font-light leading-relaxed">Contamos con amplio parqueo privado y seguridad en la parte de atrás del templo principal.</p>
+                </div>
+            </StaggerItem>
+
+            <StaggerItem client:visible className="flex gap-6 p-8 glass-dark rounded-[2rem] border border-white/5 hover:border-brand-gold/40 transition-all duration-500 shadow-xl group">
+                <div class="w-14 h-14 bg-brand-navy-light/50 rounded-full flex items-center justify-center shrink-0 border border-brand-gold/20 group-hover:scale-110 transition-transform">
+                    <Bus className="w-6 h-6 text-brand-gold" />
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-2 text-xl">Transporte Público</h4>
+                    <p class="text-white/50 font-light leading-relaxed">Múltiples rutas de transporte público pasan justo frente a nuestras instalaciones (Ruta A y B).</p>
+                </div>
+            </StaggerItem>
+          </StaggerContainer>
+
+          <Reveal client:visible delay={0.4}>
+            <a 
+                href="#" 
+                class="mt-12 inline-flex items-center gap-3 bg-brand-gold text-brand-navy px-10 py-5 rounded-full font-bold uppercase tracking-[0.1em] text-sm hover:bg-brand-gold-light shadow-[0_0_30px_rgba(198,154,85,0.3)] hover:shadow-[0_0_40px_rgba(198,154,85,0.5)] hover:-translate-y-1 transition-all duration-500"
+            >
+                <Navigation className="w-5 h-5" /> Abrir en Google Maps
+            </a>
+          </Reveal>
+        </div>
+
+        {/* Map Column */}
+        <Reveal client:visible direction="left" delay={0.2} className="h-full">
+            <div class="bg-brand-navy-dark rounded-[3rem] h-[500px] lg:h-full min-h-[600px] w-full relative overflow-hidden shadow-2xl border border-white/5 group transition-all duration-1000">
+                <!-- Aquí iría el iframe real de Google Maps. Usaremos un placeholder elegante. -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120530.13881471375!2d-69.02324747201994!3d18.42831818290372!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eaf6a3fe0e7b897%3A0x6e9a6e11853db5c9!2sLa%20Romana!5e0!3m2!1ses!2sdo!4v1700000000000!5m2!1ses!2sdo" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    class="absolute inset-0 w-full h-full pointer-events-auto"
+                ></iframe>
+                
+                <!-- Overlay sutil inicial -->
+                <div class="absolute inset-0 bg-brand-navy/10 pointer-events-none group-hover:bg-transparent transition-colors duration-1000"></div>
+            </div>
+        </Reveal>
+
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout

@@ -1,0 +1,79 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-brand-navy text-white pt-16 pb-8 border-t border-brand-navy-light/20 relative z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        
+        <!-- Brand Information -->
+        <div class="col-span-1 md:col-span-1">
+            <a href="/" class="block mb-6 h-12 group">
+                <img 
+                    src="/logos/1.png" 
+                    alt="Asamblea Central" 
+                    class="h-full w-auto object-contain brightness-0 invert opacity-90 group-hover:opacity-100 transition-opacity drop-shadow-md" 
+                    onerror="this.style.display='none'; this.parentElement.insertAdjacentHTML('beforeend', '<span class=\'font-sans font-bold text-2xl tracking-tight uppercase text-white\'>ASAMBLEA <span class=\'text-brand-gold\'>CENTRAL</span></span>')"
+                />
+            </a>
+            <p class="text-white/70 text-sm leading-relaxed mb-6 font-light">
+                Una casa de fe pentecostal dedicada a glorificar a Dios, edificar a la familia y ser luz en La Romana.
+            </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div>
+            <h3 class="text-brand-gold font-bold text-sm tracking-wider uppercase mb-5">Nuestra Iglesia</h3>
+            <ul class="space-y-4 text-white/80 text-sm font-medium">
+                <li><a href="/" class="hover:text-brand-gold transition-colors block">Inicio</a></li>
+                <li><a href="/nosotros" class="hover:text-brand-gold transition-colors block">Historia y Liderazgo</a></li>
+                <li><a href="/ministerios" class="hover:text-brand-gold transition-colors block">Ministerios Activos</a></li>
+                <li><a href="/galeria" class="hover:text-brand-gold transition-colors block">Galería de Eventos</a></li>
+            </ul>
+        </div>
+
+        <!-- Visit Us -->
+        <div>
+            <h3 class="text-brand-gold font-bold text-sm tracking-wider uppercase mb-5">Horarios</h3>
+            <ul class="space-y-4 text-white/80 text-sm font-medium">
+                <li class="flex flex-col gap-1">
+                    <span class="text-white">Domingo</span>
+                    <span class="font-light text-white/60">Culto General 10:00 AM</span>
+                </li>
+                <li class="flex flex-col gap-1">
+                    <span class="text-white">Miércoles</span>
+                    <span class="font-light text-white/60">Culto de Oración 7:30 PM</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Contact info -->
+        <div>
+            <h3 class="text-brand-gold font-bold text-sm tracking-wider uppercase mb-5">Ubicación y Contacto</h3>
+            <ul class="space-y-4 text-white/80 text-sm font-medium mb-8">
+                <li>La Romana, Rep. Dom.</li>
+                <li>contacto@asambleacentral.org</li>
+            </ul>
+            <a href="/contacto" class="inline-block border border-brand-gold/50 text-brand-gold px-8 py-3 rounded-full hover:bg-brand-gold hover:text-brand-navy transition-colors text-xs font-bold uppercase tracking-wider">
+                Escríbenos
+            </a>
+        </div>
+
+    </div>
+
+    <!-- Bottom Footer Section -->
+    <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-white/40 text-sm font-light">
+            &copy; {currentYear} Asamblea de Dios Central, Inc.
+        </p>
+        <div class="flex items-center gap-6">
+            <a href="/admin" class="text-white/40 hover:text-brand-gold text-xs transition-colors font-medium border border-white/10 rounded px-2 py-1">
+                Servidores
+            </a>
+            <p class="text-white/40 text-sm font-light">
+                Diseñado con <span class="text-brand-gold">propósito</span>.
+            </p>
+        </div>
+    </div>
+  </div>
+</footer>

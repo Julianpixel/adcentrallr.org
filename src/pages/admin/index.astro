@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Navbar } from '../../components/Navbar';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout title="Administración | Asamblea de Dios Central">
+  <Navbar client:load />
+
+  <main class="flex-grow pt-40 pb-24 bg-brand-navy-dark relative min-h-screen text-white overflow-hidden">
+    <!-- Mesh de fondo inmersivo -->
+    <div class="fixed inset-0 mesh-bg-navy opacity-20 pointer-events-none z-0"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-16">
+          <span class="text-brand-gold tracking-[0.4em] uppercase text-xs font-bold mb-4 block">Panel de Control</span>
+          <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9]">Gestión Institucional</h1>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <a href="/letras" class="apple-glass-dark p-10 rounded-[3rem] border border-white/5 hover:border-brand-gold/30 hover:-translate-y-2 transition-all group">
+            <h3 class="text-xl font-bold group-hover:text-brand-gold">Envío de Letras</h3>
+            <p class="text-white/50 text-sm mt-4 font-light">Gestión de canciones y contenido proyectable para los cultos.</p>
+        </a>
+        <a href="/multimedia" class="apple-glass-dark p-10 rounded-[3rem] border border-white/5 hover:border-brand-gold/30 hover:-translate-y-2 transition-all group">
+            <h3 class="text-xl font-bold group-hover:text-brand-gold">Multimedia</h3>
+            <p class="text-white/50 text-sm mt-4 font-light">Subida y organización de videos, fotos y recursos visuales.</p>
+        </a>
+        <a href="/equipo" class="apple-glass-dark p-10 rounded-[3rem] border border-white/5 hover:border-brand-gold/30 hover:-translate-y-2 transition-all group">
+            <h3 class="text-xl font-bold group-hover:text-brand-gold">Equipos de Culto</h3>
+            <p class="text-white/50 text-sm mt-4 font-light">Asignación de servidores y logística para cada servicio semanal.</p>
+        </a>
+        <div class="apple-glass-dark p-10 rounded-[3rem] border border-white/5 bg-brand-gold/5 opacity-50 cursor-not-allowed">
+            <h3 class="text-xl font-bold">Configuración</h3>
+            <p class="text-white/50 text-sm mt-4 font-light">Ajustes globales del sistema (Proximamente).</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

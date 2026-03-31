@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Navbar } from '../components/Navbar';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Gestión de Letras | Asamblea de Dios Central">
+  <Navbar client:load />
+
+  <main class="flex-grow pt-40 pb-24 bg-brand-navy-dark relative min-h-screen text-white overflow-hidden">
+    <div class="fixed inset-0 mesh-bg-navy opacity-20 pointer-events-none z-0"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="mb-12 text-center md:text-left">
+          <span class="text-brand-gold text-xs font-black uppercase tracking-[0.3em] mb-4 block">Recurso Ministerial</span>
+          <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none">Letras y <span class="text-brand-gold">Alabanza</span></h1>
+          <p class="mt-6 text-white/60 text-lg max-w-2xl font-medium">Envía y organiza las letras de las canciones para el servicio dominical de forma rápida y sencilla.</p>
+      </div>
+
+      <div class="apple-glass-dark p-12 rounded-[3.5rem] border border-white/5 shadow-2xl">
+          <form class="space-y-8">
+              <div class="space-y-4">
+                  <label class="text-white font-bold tracking-widest uppercase text-xs">Título de la Canción</label>
+                  <input type="text" placeholder="Ej: Dios Incomparable" class="w-full bg-white/5 border border-white/10 rounded-2xl p-5 text-white active:outline-none focus:outline-none focus:border-brand-gold transition-colors" />
+              </div>
+              <div class="space-y-4">
+                  <label class="text-white font-bold tracking-widest uppercase text-xs">Letra Completa</label>
+                  <textarea rows="8" placeholder="Escribe o pega aquí la letra..." class="w-full bg-white/5 border border-white/10 rounded-3xl p-5 text-white active:outline-none focus:outline-none focus:border-brand-gold transition-colors resize-none"></textarea>
+              </div>
+              <button class="bg-brand-gold text-brand-navy-dark px-12 py-5 rounded-full w-full font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all">Enviar Letras</button>
+          </form>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

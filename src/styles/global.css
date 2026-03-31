@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #FAFAFA;
+  --color-brand-bg-alt: #F3F4F6;
+  --color-brand-navy: #032C3F; /* Azul profundo principal */
+  --color-brand-navy-dark: #011E2D; /* Aún más profundo para fondos inmersivos */
+  --color-brand-navy-light: #0B4A65;
+  --color-brand-teal: #0D7C91; /* Accento Teal */
+  --color-brand-teal-light: #15A5C0;
+  --color-brand-gold: #B78F52; /* Dorado terroso */
+  --color-brand-gold-light: #D4B076;
+  --color-brand-gold-dark: #8F6D38;
+  
+  --color-brand-text: #1F2937;
+  --color-brand-text-muted: #6B7280;
+  --color-brand-text-inverse: #FFFFFF;
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-navy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden; /* Evitar scroll horizontal indeseado con animaciones */
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-brand-navy);
+  }
+}
+
+/* --- Premium Dynamic Utilities --- */
+
+/* Esquinas ultra suaves (Apple-like) */
+.radius-xl { border-radius: 2rem; }
+.radius-xxl { border-radius: 3rem; }
+.radius-3xl { border-radius: 4rem; }
+
+/* Sombras y Luces Volumétricas */
+.soft-shadow {
+  box-shadow: 0 25px 50px -12px rgba(3, 44, 63, 0.08); 
+}
+.soft-shadow-hover:hover {
+  box-shadow: 0 35px 60px -15px rgba(3, 44, 63, 0.15);
+  transform: translateY(-4px);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.text-glow {
+  text-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+}
+.text-glow-gold {
+  text-shadow: 0 0 30px rgba(183, 143, 82, 0.6);
+}
+
+/* Glassmorphism Evolucionado */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(3, 44, 63, 0.04);
+}
+.apple-glass-dark {
+  background: rgba(3, 44, 63, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Degradados Inmersivos (Mesh / Radial) */
+.mesh-bg-navy {
+  background-color: var(--color-brand-navy-dark);
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(13, 124, 145, 0.15), transparent 25%), /* Teal */
+    radial-gradient(circle at 85% 30%, rgba(183, 143, 82, 0.15), transparent 35%); /* Gold */
+}
+
+.gradient-gold-text {
+  background: linear-gradient(135deg, var(--color-brand-gold-light), var(--color-brand-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated Border Glow Card */
+.glow-card {
+  position: relative;
+  border-radius: 2rem;
+  background: var(--color-brand-navy);
+  z-index: 1;
+}
+.glow-card::before {
+  content: '';
+  position: absolute;
+  top: -2px; right: -2px; bottom: -2px; left: -2px;
+  background: linear-gradient(135deg, rgba(183, 143, 82, 0.5), transparent 40%, transparent 60%, rgba(13, 124, 145, 0.5));
+  z-index: -1;
+  border-radius: 2.1rem;
+  opacity: 0.3;
+  transition: opacity 0.5s ease;
+}
+.glow-card:hover::before {
+  opacity: 1;
+}
+
+/* Tipografía Decorativa Gigante */
+.bg-text-serif {
+  position: absolute;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  color: var(--color-brand-bg-alt); /* O rgba(255,255,255,0.03) si es sobre oscuro */
+  font-size: 25vw;
+  line-height: 0.8;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}

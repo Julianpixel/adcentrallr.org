@@ -1,0 +1,137 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Navbar } from '../components/Navbar';
+import Footer from '../components/Footer.astro';
+import { Reveal, StaggerContainer, StaggerItem } from '../components/ui/Reveal';
+
+const pastores = [
+  { nombre: "Pedro Pablo Cabrera", anios: "1935 – 1936" },
+  { nombre: "Eduardo Vásquez", anios: "1936 – 1941" },
+  { nombre: "Juan Bautista Fuerte", anios: "1941 – 1945" },
+  { nombre: "Marcelino Lizardo (Lino)", anios: "1945 – 1952" },
+  { nombre: "Jacinto Pérez", anios: "1952 – 1954" },
+  { nombre: "Pedro Celestino Ortiz", anios: "1954 – 1967" },
+  { nombre: "Abad Carpio Sosa", anios: "1967 – 2015" },
+  { nombre: "Mirtha de Carpio", anios: "2015 – 2021" },
+  { nombre: "Nelsido Bohrg", anios: "2021 – Presente", destacable: true }
+];
+
+const values = [
+  { title: "Pasión por Dios", desc: "Ponemos a Dios primero en cada área de nuestras vidas." },
+  { title: "Amor al Prójimo", desc: "Servimos a la ciudad de La Romana con compasión y excelencia." },
+  { title: "Integridad Bíblica", desc: "Creemos en el poder inmutable de las Sagradas Escrituras." },
+  { title: "Liderazgo Relacional", desc: "Formamos discípulos a través de relaciones genuinas." }
+];
+---
+
+<Layout title="Nuestra Historia | Asamblea de Dios Central">
+  <Navbar client:load />
+
+  <main class="flex-grow pt-32 pb-16 bg-brand-bg relative overflow-hidden text-brand-text">
+    
+    <!-- Cinematic Background Glow -->
+    <div class="absolute top-[10%] left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-gold/10 rounded-[100%] blur-[120px] pointer-events-none mix-blend-screen"></div>
+
+    <div class="max-w-[95rem] mx-auto px-6 lg:px-12 mt-12 md:mt-16 relative z-10">
+      
+      <!-- Hero de Historia (Split Layout) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center mb-24 lg:mb-32">
+        <Reveal client:visible className="lg:col-span-5 text-left flex flex-col items-start justify-center">
+          <span class="block text-brand-gold text-sm tracking-[0.4em] uppercase font-bold mb-6">El Corazón de la Casa</span>
+          <h1 class="text-6xl md:text-7xl lg:text-[5.5rem] font-black text-brand-navy mb-6 text-balance leading-[0.9] tracking-tighter">
+            NUESTRA <br/>
+            <span class="font-serif italic grid-gold-text text-brand-gold font-medium tracking-normal text-glow-gold drop-shadow-sm">Historia</span>
+          </h1>
+          <p class="text-xl md:text-2xl text-brand-text-muted max-w-sm mb-8 text-balance font-light leading-relaxed">
+            Más de <strong class="font-bold text-brand-navy">70 años</strong> de trayectoria impartiendo un mensaje de fe, amor incondicional y transformación en La Romana.
+          </p>
+        </Reveal>
+
+        <Reveal client:visible className="relative lg:col-span-7 aspect-video w-full rounded-[3rem] overflow-hidden soft-shadow border border-gray-100">
+          <div class="absolute inset-0 bg-brand-navy-dark/10 z-10 pointer-events-none"></div>
+          <video autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=2000" class="w-full h-full object-cover">
+             <source src="https://assets.mixkit.co/videos/preview/mixkit-group-of-friends-partying-happily-4640-large.mp4" type="video/mp4" />
+          </video>
+        </Reveal>
+      </div>
+
+      <!-- Grid Principal: Historia y Legado (Eliminando el espacio en blanco) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-24">
+        
+        <!-- Orígenes (Col. Izquierda) -->
+        <Reveal client:visible className="lg:col-span-7 h-full">
+          <div class="bg-brand-navy p-10 md:p-14 rounded-[3rem] relative overflow-hidden group h-full shadow-2xl flex flex-col justify-center">
+            <div class="absolute -top-32 -right-32 w-80 h-80 bg-brand-teal/20 blur-[100px] rounded-full mix-blend-screen"></div>
+            <img src="https://images.unsplash.com/photo-1473181488821-2d239c05c0fb?q=80&w=2000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover mix-blend-luminosity opacity-10 group-hover:opacity-20 transition-opacity duration-700 pointer-events-none" />
+            
+            <h3 class="text-brand-gold text-xs tracking-widest uppercase font-bold mb-6 flex items-center gap-4 relative z-10">
+              <span class="w-8 h-px bg-brand-gold"></span> Orígenes Humildes
+            </h3>
+            <p class="text-3xl md:text-4xl font-serif text-white italic leading-snug mb-8 relative z-10 text-balance">
+              "Todo comenzó con un cántico de fe en el patio trasero de una creyente."
+            </p>
+            <p class="text-white/60 text-lg leading-relaxed font-light relative z-10">
+              Según los testimonios locales, el surgimiento de nuestra iglesia tuvo un inicio humilde asociado a una mujer que, tras aceptar la fe cristiana en Ramón Santana, regresó a su comunidad y comenzó a cantar coritos en su patio, atrayendo a otros creyentes y encendiendo la chispa del primer grupo de fieles.
+            </p>
+          </div>
+        </Reveal>
+
+        <!-- Misión y Visión Apilados (Col. Derecha) -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+            <Reveal client:visible delay={0.1} className="flex-1">
+                <div class="bg-white border border-gray-100 p-8 md:p-10 rounded-[2.5rem] shadow-xl soft-shadow group h-full hover:border-brand-gold/20 transition-all flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-transparent via-brand-gold/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <h3 class="text-brand-navy uppercase tracking-widest text-xs font-bold mb-3">Nuestra Misión</h3>
+                    <p class="text-brand-text-muted font-light leading-relaxed">Alcanzar a los perdidos, restaurar al quebrantado y consolidar a la familia mediante el Evangelio de Jesucristo en toda la provincia.</p>
+                </div>
+            </Reveal>
+            <Reveal client:visible delay={0.2} className="flex-1">
+                <div class="apple-glass-dark bg-brand-navy-dark p-8 md:p-10 rounded-[2.5rem] shadow-[#000_0_15px_30px_-10px] group h-full flex flex-col justify-center">
+                    <h3 class="text-brand-gold uppercase tracking-widest text-xs font-bold mb-3">Nuestra Visión</h3>
+                    <p class="text-white/70 font-light leading-relaxed">Queremos equipar creyentes para que funcionen con un liderazgo transformador en sus vidas diarias, provocando un avivamiento genuino y transformando la sociedad Romana.</p>
+                </div>
+            </Reveal>
+        </div>
+      </div>
+
+      <!-- Línea de Tiempo de Pastores (Bento Style) -->
+      <Reveal client:visible>
+        <div class="text-center mb-12">
+          <h2 class="text-4xl md:text-5xl font-black text-brand-navy tracking-tight">Nuestro Legado Pastoral</h2>
+          <p class="text-brand-text-muted mt-4 font-light max-w-2xl mx-auto">Una sucesión de valientes siervos que han guiado esta iglesia con fidelidad desde 1935 hasta el día de hoy.</p>
+        </div>
+      </Reveal>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-24">
+        {pastores.map((pastor, index) => (
+            <Reveal client:visible delay={index * 0.05} className={pastor.destacable ? "col-span-2 md:col-span-4 lg:col-span-2" : "col-span-1 md:col-span-2 lg:col-span-1"}>
+              <div class={`p-6 rounded-[2rem] h-full flex flex-col justify-center border transition-all duration-300 ${pastor.destacable ? 'bg-brand-navy-light/10 border-brand-teal/30 shadow-lg' : 'bg-white border-gray-100 hover:shadow-xl hover:border-brand-gold/30 soft-shadow'}`}>
+                  <span class="text-brand-gold font-bold text-sm tracking-wider mb-2">{pastor.anios}</span>
+                  <h4 class={`font-black tracking-tight ${pastor.destacable ? 'text-2xl text-brand-navy-dark' : 'text-lg text-brand-navy'}`}>{pastor.nombre}</h4>
+                  {pastor.destacable && <p class="text-brand-text-muted text-sm mt-3 font-medium">Continúa con firmeza y gracia la labor pastoral guiando a nuestra iglesia hacia el futuro.</p>}
+              </div>
+            </Reveal>
+        ))}
+      </div>
+
+      <!-- Valores -->
+      <Reveal client:visible>
+        <div class="text-center mb-12">
+          <h2 class="text-4xl md:text-5xl font-black text-brand-navy tracking-tight">Cultura & Valores</h2>
+        </div>
+      </Reveal>
+
+      <StaggerContainer client:visible className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-20">
+        {values.map((val) => (
+          <StaggerItem client:visible className="bg-white p-8 md:p-10 rounded-[2.5rem] border border-gray-100 hover:border-brand-gold/30 hover:shadow-[0_20px_40px_-15px_rgba(183,143,82,0.15)] transition-all duration-500 text-center">
+            <h4 class="text-xl font-bold text-brand-navy mb-4 tracking-tight">{val.title}</h4>
+            <p class="text-brand-text-muted text-sm font-light leading-relaxed">{val.desc}</p>
+          </StaggerItem>
+        ))}
+      </StaggerContainer>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

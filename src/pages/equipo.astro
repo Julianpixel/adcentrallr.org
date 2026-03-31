@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { Navbar } from '../components/Navbar';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Equipo de Culto | Asamblea de Dios Central">
+  <Navbar client:load />
+
+  <main class="flex-grow pt-40 pb-24 bg-brand-navy-dark relative min-h-screen text-white overflow-hidden">
+    <div class="fixed inset-0 mesh-bg-navy opacity-20 pointer-events-none z-0"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="mb-12">
+          <span class="text-brand-gold text-xs font-black uppercase tracking-[0.3em] mb-4 block">Coordinación</span>
+          <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none">Equipo de <span class="text-brand-gold">Culto</span></h1>
+          <p class="mt-6 text-white/60 text-lg max-w-2xl font-medium">Visualiza y coordina los roles de servicio para cada domingo de forma eficiente.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="apple-glass-dark p-10 rounded-[3.5rem] border border-white/5 space-y-8">
+              <h3 class="text-2xl font-black text-brand-gold">Próximo Culto (Domingo)</h3>
+              <ul class="space-y-4">
+                  {[
+                      { rol: "Predicador", nombre: "Nelsido Bohrg" },
+                      { rol: "Coordinación", nombre: "Mirtha de Carpio" },
+                      { rol: "Líder de Alabanza", nombre: "Juan Pérez" },
+                      { rol: "Multimedia", nombre: "Ana Gómez" }
+                  ].map(item => (
+                      <li class="flex justify-between items-center border-b border-white/5 pb-4">
+                          <span class="text-xs font-bold uppercase tracking-widest text-white/40">{item.rol}</span>
+                          <span class="font-bold text-lg">{item.nombre}</span>
+                      </li>
+                  ))}
+              </ul>
+              <button class="bg-white/5 hover:bg-white/10 border border-white/10 text-brand-gold px-8 py-4 rounded-full w-full font-bold uppercase tracking-widest transition-all">Editar Equipo</button>
+          </div>
+
+          <div class="apple-glass-dark p-10 rounded-[3.5rem] border border-white/5 flex flex-col justify-center text-center">
+              <p class="text-white/40 font-light mb-8 italic">Calendario semanal para coordinar servidores y logística logística de cada servicio.</p>
+              <div class="w-16 h-16 rounded-full bg-brand-gold/10 border border-brand-gold/20 flex items-center justify-center mx-auto mb-6">
+                <svg class="w-8 h-8 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+              </div>
+              <h4 class="text-lg font-bold">Planificación de Mes</h4>
+              <button class="text-brand-gold font-bold uppercase tracking-widest mt-6 text-sm underline underline-offset-8">Ver Calendario Completo</button>
+          </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
